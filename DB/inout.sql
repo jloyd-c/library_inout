@@ -1,13 +1,14 @@
 -- phpMyAdmin SQL Dump
--- version 4.9.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost:3306
--- Generation Time: Jun 24, 2022 at 04:22 PM
--- Server version: 5.7.26
--- PHP Version: 7.4.2
+-- Host: 127.0.0.1
+-- Generation Time: Dec 07, 2025 at 01:20 PM
+-- Server version: 10.4.32-MariaDB
+-- PHP Version: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
 SET time_zone = "+00:00";
 
 
@@ -17,7 +18,7 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `lib`
+-- Database: `inout`
 --
 
 -- --------------------------------------------------------
@@ -27,22 +28,43 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `inout` (
-  `sl` int(50) NOT NULL,
-  `cardnumber` varchar(15) NOT NULL,
+  `sl` int(11) NOT NULL,
+  `cardnumber` varchar(30) NOT NULL,
   `name` varchar(50) NOT NULL,
   `gender` varchar(20) NOT NULL,
   `date` date NOT NULL,
   `entry` time NOT NULL,
-  `exit` time NOT NULL DEFAULT '00:00:00',
+  `exit` time DEFAULT '00:00:00',
   `status` varchar(10) NOT NULL,
-  `loc` varchar(30) NOT NULL DEFAULT '',
-  `cc` varchar(100) NOT NULL DEFAULT '',
-  `branch` varchar(100) NOT NULL DEFAULT '',
-  `sort1` varchar(30) NOT NULL DEFAULT '',
-  `sort2` varchar(30) NOT NULL DEFAULT '',
-  `email` varchar(120) NOT NULL DEFAULT '',
-  `mob` varchar(20) NOT NULL DEFAULT ''
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `loc` varchar(100) DEFAULT '',
+  `cc` varchar(100) DEFAULT '',
+  `branch` varchar(100) DEFAULT '',
+  `sort1` varchar(30) DEFAULT '',
+  `sort2` varchar(30) DEFAULT '',
+  `email` varchar(120) DEFAULT '',
+  `mob` varchar(20) DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `inout`
+--
+
+INSERT INTO `inout` (`sl`, `cardnumber`, `name`, `gender`, `date`, `entry`, `exit`, `status`, `loc`, `cc`, `branch`, `sort1`, `sort2`, `email`, `mob`) VALUES
+(1, '1001', 'John Michael Dela Cruz', 'Male', '2025-12-04', '08:30:00', '10:46:13', 'OUT', 'MC MAIN LIBRARY', 'BSIT Student', '', '', '', '', ''),
+(2, '1002', 'Maria Santos Garcia', 'Female', '2025-12-04', '09:15:00', '12:30:00', 'OUT', 'MC MAIN LIBRARY', 'Faculty', '', '', '', '', ''),
+(3, '1003', 'Robert Johnson Lee', 'Male', '2025-12-04', '10:00:00', '03:36:31', 'OUT', 'MC HIGH SCHOOL LIBRARY', 'Grade 11 Student', '', '', '', '', ''),
+(4, '1004', 'Anna Marie Lopez', 'Female', '2025-12-04', '13:45:00', '17:00:00', 'IN', 'MC NURSING LIBRARY', 'BSN Student', '', '', '', '', ''),
+(5, '1005', 'Carlos David Reyes', 'Male', '2025-12-04', '14:20:00', '17:00:00', 'IN', 'MC GRADUATE SCHOOL LIBRARY', 'MA Student', '', '', '', '', ''),
+(6, 'TEST001', 'Test User One', 'Male', '2025-12-04', '03:28:08', '00:00:00', 'IN', 'MC MAIN LIBRARY', 'Test Account', '', '', '', '', ''),
+(7, '2001', 'James Wilson', 'Male', '2025-12-03', '08:45:00', '16:30:00', 'OUT', 'MC MAIN LIBRARY', 'Student', '', '', '', '', ''),
+(8, '2002', 'Sarah Connor', 'Female', '2025-12-03', '10:30:00', '15:45:00', 'OUT', 'MC HIGH SCHOOL LIBRARY', 'Student', '', '', '', '', ''),
+(9, '2003', 'Michael Brown', 'Male', '2025-12-02', '09:00:00', '17:00:00', 'OUT', 'MC MAIN LIBRARY', 'Faculty', '', '', '', '', ''),
+(10, '2004', 'Emily Davis', 'Female', '2025-12-02', '13:15:00', '16:45:00', 'OUT', 'MC NURSING LIBRARY', 'Student', '', '', '', '', ''),
+(11, '2005', 'David Wilson', 'Male', '2025-12-01', '08:30:00', '12:45:00', 'OUT', 'MC MAIN LIBRARY', 'Student', '', '', '', '', ''),
+(12, '1003', 'Robert Johnson Lee', 'Male', '2025-12-04', '03:39:41', '03:39:56', 'OUT', 'MC GRADUATE SCHOOL LIBRARY', 'Grade 11 Student', '', '', '', '', ''),
+(13, '1003', 'Robert Johnson Lee', 'Male', '2025-12-04', '03:40:45', '10:45:39', 'OUT', 'MC GRADUATE SCHOOL LIBRARY', 'Grade 11 Student', '', '', '', '', ''),
+(14, '', 'New User ()', 'Unknown', '2025-12-04', '03:41:04', '03:41:19', 'OUT', 'MC GRADUATE SCHOOL LIBRARY', 'Student', '', '', '', '', ''),
+(15, '', 'New User ()', 'Unknown', '2025-12-04', '10:46:21', '11:22:19', 'OUT', 'MC GRADUATE SCHOOL LIBRARY', 'Student', '', '', '', '', '');
 
 -- --------------------------------------------------------
 
@@ -52,8 +74,19 @@ CREATE TABLE `inout` (
 
 CREATE TABLE `loc` (
   `id` int(11) NOT NULL,
-  `loc` varchar(30) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+  `loc` varchar(100) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `loc`
+--
+
+INSERT INTO `loc` (`id`, `loc`) VALUES
+(1, 'MC MAIN LIBRARY'),
+(2, 'MC HIGH SCHOOL LIBRARY'),
+(3, 'MC NURSING LIBRARY'),
+(4, 'MC GRADUATE SCHOOL LIBRARY'),
+(5, 'Master');
 
 -- --------------------------------------------------------
 
@@ -68,7 +101,7 @@ CREATE TABLE `log` (
   `usertype` varchar(100) NOT NULL DEFAULT '',
   `userid` varchar(20) NOT NULL,
   `action` varchar(100) NOT NULL DEFAULT ''
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
 
@@ -84,7 +117,7 @@ CREATE TABLE `news` (
   `nfoot` varchar(50) NOT NULL,
   `status` varchar(10) NOT NULL,
   `loc` varchar(100) NOT NULL DEFAULT ''
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
 
@@ -93,11 +126,11 @@ CREATE TABLE `news` (
 --
 
 CREATE TABLE `roles` (
-  `id` int(10) NOT NULL,
+  `id` int(11) NOT NULL,
   `rname` varchar(30) NOT NULL,
   `rdesc` varchar(100) NOT NULL,
   `acc_code` varchar(200) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Dumping data for table `roles`
@@ -106,7 +139,7 @@ CREATE TABLE `roles` (
 INSERT INTO `roles` (`id`, `rname`, `rdesc`, `acc_code`) VALUES
 (1, 'Master', 'Superuser', 'INDEX;S01;A02;R01;N01;R01;'),
 (2, 'User', 'User Dashboard', 'U02;'),
-(3, 'Admin', 'Admin ', 'INDEX;R01;U02;U03;');
+(3, 'Admin', 'Admin', 'INDEX;R01;U02;U03;');
 
 -- --------------------------------------------------------
 
@@ -117,27 +150,19 @@ INSERT INTO `roles` (`id`, `rname`, `rdesc`, `acc_code`) VALUES
 CREATE TABLE `setup` (
   `var` varchar(100) DEFAULT NULL,
   `value` varchar(100) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
 -- Dumping data for table `setup`
 --
 
-INSERT INTO `setup` (`var`, `value`)
-VALUES
-  ('banner', 'false'),
-  ('activedash', 'quote');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `tmp1`
---
-
-CREATE TABLE `tmp1` (
-  `date` date NOT NULL,
-  `secs` int(10) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+INSERT INTO `setup` (`var`, `value`) VALUES
+('cname', 'MABINI COLLEGE INC.'),
+('libtime', '17:00:00'),
+('noname', 'STUDENT NO.'),
+('banner', 'false'),
+('activedash', 'quote'),
+('sessiontime', '7200');
 
 -- --------------------------------------------------------
 
@@ -147,22 +172,15 @@ CREATE TABLE `tmp1` (
 
 CREATE TABLE `tmp2` (
   `usn` varchar(30) NOT NULL,
-  `time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
-
--- --------------------------------------------------------
+  `time` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
 
 --
--- Table structure for table `tmp3`
+-- Dumping data for table `tmp2`
 --
 
-CREATE TABLE `tmp3` (
-  `date` varchar(30) NOT NULL DEFAULT '',
-  `day` varchar(30) NOT NULL DEFAULT 'CURRENT_TIMESTAMP',
-  `loc` varchar(100) NOT NULL,
-  `category` varchar(100) DEFAULT NULL,
-  `num` varchar(30) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+INSERT INTO `tmp2` (`usn`, `time`) VALUES
+('', '2025-12-04 03:22:19');
 
 -- --------------------------------------------------------
 
@@ -171,23 +189,23 @@ CREATE TABLE `tmp3` (
 --
 
 CREATE TABLE `users` (
-  `id` int(10) NOT NULL,
+  `id` int(11) NOT NULL,
   `username` varchar(20) NOT NULL,
   `fname` varchar(30) NOT NULL,
   `pass` varchar(100) NOT NULL,
-  `role` int(10) NOT NULL,
-  `active` int(2) NOT NULL,
-  `llogin` varchar(20) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+  `role` int(11) NOT NULL,
+  `active` int(11) NOT NULL DEFAULT 1,
+  `llogin` varchar(20) DEFAULT ''
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Dumping data for table `users`
 --
 
 INSERT INTO `users` (`id`, `username`, `fname`, `pass`, `role`, `active`, `llogin`) VALUES
-(1, 'master', 'Superuser', '8e67bb26b358e2ed20fe552ed6fb832f397a507d', 1, 1, '18/10/2018 09:10 AM'),
-(2, 'admin', 'Administrator', '00299a408dc3498a3cd7bae6db588f3324654d76', 3, 1, '18/10/2018 09:10 AM'),
-(3, 'user', 'User', '7c4a8d09ca3762af61e59520943dc26494f8941b', 2, 1, '07/09/2019 23:09 PM');
+(1, 'master', 'Superuser', 'cbfdac6008f9cab4083784cbd1874f76618d2a97', 1, 1, ''),
+(2, 'admin', 'Administrator', 'cbfdac6008f9cab4083784cbd1874f76618d2a97', 3, 1, ''),
+(3, 'user', 'Library Staff', 'cbfdac6008f9cab4083784cbd1874f76618d2a97', 2, 1, '');
 
 --
 -- Indexes for dumped tables
@@ -196,28 +214,20 @@ INSERT INTO `users` (`id`, `username`, `fname`, `pass`, `role`, `active`, `llogi
 --
 -- Indexes for table `inout`
 --
-ALTER TABLE `inout` CHANGE `cardnumber` `cardnumber` VARCHAR(30) NOT NULL;
-ALTER TABLE `inout` CHANGE `loc` `loc` VARCHAR(100) NOT NULL DEFAULT '';  
+ALTER TABLE `inout`
+  ADD PRIMARY KEY (`sl`);
+
 --
 -- Indexes for table `loc`
 --
+ALTER TABLE `loc`
+  ADD PRIMARY KEY (`id`);
 
-ALTER TABLE `loc` CHANGE `loc` `loc` VARCHAR(100) NOT NULL;
-  
-  
 --
 -- Indexes for table `log`
 --
-
-CREATE TABLE `log` (
-  `id` int(11) NOT NULL,
-  `date` varchar(20) NOT NULL,
-  `time` varchar(20) NOT NULL,
-  `usertype` varchar(100) NOT NULL DEFAULT '',
-  `userid` varchar(20) NOT NULL,
-  `action` varchar(100) NOT NULL DEFAULT '',
-  PRIMARY KEY (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+ALTER TABLE `log`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indexes for table `news`
@@ -244,10 +254,41 @@ ALTER TABLE `users`
 --
 
 --
+-- AUTO_INCREMENT for table `inout`
+--
+ALTER TABLE `inout`
+  MODIFY `sl` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+
+--
 -- AUTO_INCREMENT for table `loc`
 --
 ALTER TABLE `loc`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+
+--
+-- AUTO_INCREMENT for table `log`
+--
+ALTER TABLE `log`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `news`
+--
+ALTER TABLE `news`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `roles`
+--
+ALTER TABLE `roles`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;

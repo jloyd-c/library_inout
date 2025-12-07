@@ -1,18 +1,19 @@
 <?php
 	$servername = "localhost";
 	$username = "root";
-	$password = "admin2022";
-	$db = "lib";
+	$password = ""; //i removed the password for just upgrade of the system
+	$db = "inout";
 	$koha = "koha_library";
 	$conn = mysqli_connect($servername, $username, $password, $db);
 	if (!$conn) {
 	    die("Connection failed: " . mysqli_connect_error($conn));
 	}
 
-	$koha = mysqli_connect($servername, $username, $password, $koha);
-	if (!$koha) {
-	    die("Connection failed: " . mysqli_connect_error($koha));
-	}
+	//i dont have koha so i will comment it for now because im not going to use it
+	//$koha = mysqli_connect($servername, $username, $password, $koha);
+	//if (!$koha) {
+	//    die("Connection failed: " . mysqli_connect_error($koha));
+	//}
 
 	function sanitize($conn, $str){
 		return mysqli_real_escape_string($conn, $str);
